@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Kedai Kopi Djambu — Ruang Pengurus
+   Shared Design Tokens & Accessibility Utilities
+   Acuan: kedai_kopi_djambu_design_system.md
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --color-primary: #7A4426;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #5E331B;
+  --color-accent: #D46234;
+  --color-on-accent: #060606;
+  --color-accent-soft: #FDEEE7;
+  --color-on-accent-soft: #241914;
+  --color-olive: #3D6E48;
+  --color-on-olive: #FFFFFF;
+  --color-olive-soft: #E9F4EC;
+  --color-on-olive-soft: #241914;
+  --color-error: #B53D2C;
+  --color-on-error: #FFFFFF;
+  --color-outline: #DDD1C2;
+
+  /* Light Surfaces & Text */
+  --color-surface: #FFFDF9;
+  --color-on-surface: #241914;
+  --color-surface-card: #FFFFFF;
+  --color-on-surface-card: #241914;
+  --color-surface-subtle: #FBF3E8;
+  --color-on-surface-subtle: #59463B;
+  --color-muted: #78655B;
+
+  /* Typography */
+  --font-heading: "Lora", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --text-display-md-size: 28px;
+  --text-display-md-line: 36px;
+  --text-display-md-tracking: -0.25px;
+
+  --text-headline-lg-size: 22px;
+  --text-headline-lg-line: 28px;
+  --text-headline-lg-tracking: -0.15px;
+
+  --text-headline-md-size: 18px;
+  --text-headline-md-line: 24px;
+  --text-headline-md-tracking: 0px;
+
+  --text-title-md-size: 16px;
+  --text-title-md-line: 22px;
+
+  --text-body-md-size: 15px;
+  --text-body-md-line: 24px;
+
+  --text-body-sm-size: 13px;
+  --text-body-sm-line: 19px;
+
+  --text-label-lg-size: 14px;
+  --text-label-lg-line: 20px;
+
+  --text-label-sm-size: 12px;
+  --text-label-sm-line: 16px;
+  --text-label-sm-tracking: 0.1px;
+
+  /* Spacing */
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 12px;
+  --gutter-lg: 16px;
+  --gutter-xl: 24px;
+  --section-gap: 32px;
+  --page-margin: 16px;
+
+  /* Shapes / Radii */
+  --radius-sm: 4px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation & Depth (Flat editorial + subtle sheet shadow only) */
+  --shadow-none: none;
+  --shadow-sheet: 0 -4px 20px rgba(44, 34, 30, 0.08);
+
+  /* Motion */
+  --motion-state-change: 120ms ease-out;
+  --motion-surface-enter: 220ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-surface-exit: 150ms cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Base Defaults */
+html,
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Material Symbols Alignment */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Keyboard Focus Indicator (WCAG 2.1 AA) */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Calm Flat Skeleton Loading State (No flashy gradients) */
+@keyframes djambu-skeleton-fade {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.djambu-skeleton {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  animation: djambu-skeleton-fade 1.6s ease-in-out infinite;
+}
+
+/* Panel & Sheet Transitions */
+.djambu-sheet-surface {
+  box-shadow: var(--shadow-sheet);
+  transition: transform var(--motion-surface-enter), opacity var(--motion-surface-enter);
+}
+
+/* Shared Toast Region (aria-live) */
+.djambu-toast-container {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: calc(100% - 32px);
+  max-width: 440px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-sm);
+}
+
+@media (min-width: 768px) {
+  .djambu-toast-container {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    transform: none;
+  }
+}
+
+.djambu-toast {
+  pointer-events: auto;
+  background-color: var(--color-surface-card);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-outline);
+  border-left: 4px solid var(--color-olive);
+  border-radius: var(--radius-default);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-sheet);
+  font-size: var(--text-body-sm-size);
+  line-height: var(--text-body-sm-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter-sm);
+  transition: opacity var(--motion-state-change);
+}
+
+.djambu-toast--error {
+  border-left-color: var(--color-error);
+  background-color: var(--color-accent-soft);
+}
+
+.djambu-toast--warning {
+  border-left-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+/* Dashed border indicator for TikTok scheduled before Instagram */
+.djambu-pending-ig {
+  border: 1px dashed var(--color-accent);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

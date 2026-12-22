@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedai Kopi Djambu — Ruang Pengurus</title>
+  <link rel="stylesheet" href="shared/tokens.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px;">
+    <p style="font-size: 15px;">
+      Membuka Ruang Pengurus Kedai Kopi Djambu...
+      <a href="masuk_pengurus/code.html" style="color: #7A4426; text-decoration: underline;">Lanjutkan</a>
+    </p>
+  </main>
+  <script>
+    (function () {
+      var query = window.location.search || '';
+      var hasSession = false;
+      try {
+        var raw = window.localStorage.getItem('djambu_session_v1');
+        var parsed = raw ? JSON.parse(raw) : null;
+        hasSession = Boolean(parsed && parsed.accountId);
+      } catch (e) {
+        hasSession = false;
+      }
+      window.location.replace((hasSession ? 'beranda/code.html' : 'masuk_pengurus/code.html') + query);
+    })();
+  </script>
+</body>
+</html>

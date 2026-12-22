@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ide &amp; Draf Konten — Kedai Kopi Djambu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7A4426',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5E331B',
+        'accent': '#D46234',
+        'on-accent': '#060606',
+        'accent-soft': '#FDEEE7',
+        'on-accent-soft': '#241914',
+        'olive': '#3D6E48',
+        'on-olive': '#FFFFFF',
+        'olive-soft': '#E9F4EC',
+        'on-olive-soft': '#241914',
+        'error': '#B53D2C',
+        'on-error': '#FFFFFF',
+        'outline': '#DDD1C2',
+        'light-surface': '#FFFDF9',
+        'light-on-surface': '#241914',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#241914',
+        'light-surface-subtle': '#FBF3E8',
+        'light-on-surface-subtle': '#59463B',
+        'light-muted': '#78655B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Lora:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/tokens.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- Desktop / Tablet Left Navigation (Exact Parity) -->
+    <aside class="hidden md:flex md:w-[76px] lg:w-[228px] shrink-0 bg-light-surface-card border-r border-outline flex-col justify-between p-gutter-md lg:p-gutter-lg min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <span class="material-symbols-outlined text-[22px] text-primary shrink-0" aria-hidden="true">coffee</span>
+          <div class="hidden lg:flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Kopi Djambu</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Ruang Pengurus</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menu Utama" class="flex flex-col gap-gutter-xs">
+          <a href="../beranda/code.html" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded text-light-on-surface-subtle hover:bg-light-surface-subtle transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="hidden lg:inline font-label text-label-lg">Beranda</span>
+          </a>
+          <a href="../ide_draf_konten/code.html" aria-current="page" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded bg-light-surface-subtle text-primary border border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-lg" class="hidden lg:inline font-label text-label-lg">Ide &amp; Draf</span>
+          </a>
+          <a href="../jadwal_kampanye/code.html" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded text-light-on-surface-subtle hover:bg-light-surface-subtle transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="hidden lg:inline font-label text-label-lg">Jadwal</span>
+          </a>
+          <a href="../interaksi_evaluasi/code.html" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded text-light-on-surface-subtle hover:bg-light-surface-subtle transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-lg" class="hidden lg:inline font-label text-label-lg">Evaluasi</span>
+          </a>
+        </nav>
+      </div>
+
+      <a href="../masuk_pengurus/code.html" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded text-light-on-surface-subtle hover:bg-light-surface-subtle transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="body-sm" class="hidden lg:inline font-body text-body-sm">Keluar</span>
+      </a>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col pb-24 md:pb-12">
+      <header class="bg-light-surface border-b border-outline px-page-margin md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary md:hidden" aria-hidden="true">coffee</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface md:hidden">Kopi Djambu</span>
+          <span data-design-text-token="body-sm" class="hidden md:inline font-body text-body-sm text-light-on-surface-subtle">Minggu, 6 Desember 2026</span>
+        </div>
+
+        <button id="open-assistant-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-xs rounded bg-light-surface-card text-primary border border-outline hover:bg-light-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Buka Asisten</span>
+        </button>
+      </header>
+
+      <main class="w-full max-w-[1040px] mx-auto px-page-margin md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Error Banner -->
+        <div id="drafts-error-banner" role="alert" class="hidden bg-accent-soft border border-error rounded-md p-gutter-md flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-error">Draf tidak dapat dimuat.</p>
+          <button id="drafts-retry-btn" type="button" class="self-start sm:self-center inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded bg-light-surface-card border border-outline text-light-on-surface font-label text-label-lg hover:bg-light-surface-subtle">
+            Coba Lagi
+          </button>
+        </div>
+
+        <!-- Page Header & Single Primary Action -->
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Ide &amp; Draf Konten
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-subtle text-pretty">
+              Semua ide, hook, script, dan caption dapat disunting manual sebelum dijadwalkan.
+            </p>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <a id="create-draft-btn" href="../editor_draf_konten/code.html?mode=new" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full md:w-auto inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Buat Draf Baru</span>
+          </a>
+        </section>
+
+        <!-- Always-Visible Privacy Reminder -->
+        <aside aria-label="Pengingat privasi pelanggan" class="bg-accent-soft border border-outline rounded-md p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-accent shrink-0 mt-0.5" aria-hidden="true">visibility_off</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-accent-soft text-pretty">
+            <strong>Pengingat Privasi:</strong> Hindari wajah dan keramaian pelanggan. Fokus pada suasana kedai, fasilitas, produk, atau barista (dengan izin publikasi).
+          </p>
+        </aside>
+
+        <!-- Filter Pills (Status + Kanal) -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div id="status-filter-bar" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Saring status draf">
+            <button type="button" data-filter="semua" class="filter-pill min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">
+              Semua (0)
+            </button>
+            <button type="button" data-filter="ide" class="filter-pill min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-card border border-outline text-light-on-surface-subtle font-label text-label-sm hover:bg-light-surface-subtle">
+              Ide (0)
+            </button>
+            <button type="button" data-filter="draf" class="filter-pill min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-card border border-outline text-light-on-surface-subtle font-label text-label-sm hover:bg-light-surface-subtle">
+              Draf (0)
+            </button>
+            <button type="button" data-filter="siap" class="filter-pill min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-card border border-outline text-light-on-surface-subtle font-label text-label-sm hover:bg-light-surface-subtle">
+              Siap (0)
+            </button>
+          </div>
+
+          <div id="channel-filter-bar" class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Saring kanal draf">
+            <button type="button" data-channel="all" class="ch-filter-pill min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">
+              Semua Kanal
+            </button>
+            <button type="button" data-channel="ig" class="ch-filter-pill min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-card border border-outline text-light-on-surface-subtle font-label text-label-sm hover:bg-light-surface-subtle">
+              Instagram
+            </button>
+            <button type="button" data-channel="tt" class="ch-filter-pill min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-card border border-outline text-light-on-surface-subtle font-label text-label-sm hover:bg-light-surface-subtle">
+              TikTok
+            </button>
+          </div>
+        </div>
+
+        <!-- Skeleton Placeholder (3 cards vertical) -->
+        <div id="drafts-skeleton" class="hidden flex-col gap-gutter-md" aria-hidden="true">
+          <div class="djambu-skeleton h-[148px] w-full"></div>
+          <div class="djambu-skeleton h-[148px] w-full"></div>
+          <div class="djambu-skeleton h-[148px] w-full"></div>
+        </div>
+
+        <!-- Draft Cards (Max 1 card per row on mobile) -->
+        <section id="drafts-grid" aria-label="Daftar draf konten" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md"></section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Menu Utama Mobile" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-card border-t border-outline grid grid-cols-4">
+      <a href="../beranda/code.html" class="flex flex-col items-center justify-center min-h-[56px] py-gutter-xs text-light-on-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+      </a>
+      <a href="../ide_draf_konten/code.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[56px] py-gutter-xs text-primary border-t-2 border-primary">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">edit_note</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ide &amp; Draf</span>
+      </a>
+      <a href="../jadwal_kampanye/code.html" class="flex flex-col items-center justify-center min-h-[56px] py-gutter-xs text-light-on-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Jadwal</span>
+      </a>
+      <a href="../interaksi_evaluasi/code.html" class="flex flex-col items-center justify-center min-h-[56px] py-gutter-xs text-light-on-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Evaluasi</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../shared/app.js"></script>
+  <script>
+    (function () {
+      var app = window.DjambuApp;
+      if (!app) return;
+
+      var session = app.initSharedShell('ide');
+      if (!session) return;
+
+      var params = new URLSearchParams(window.location.search);
+      var offlineQuery = app.getPreservedOfflineQuery();
+      var offlineAmp = offlineQuery ? '&offline=1' : '';
+
+      document.getElementById('create-draft-btn').setAttribute('href', '../editor_draf_konten/code.html?mode=new' + offlineAmp);
+
+      var errorBanner = document.getElementById('drafts-error-banner');
+      var retryBtn = document.getElementById('drafts-retry-btn');
+      var skeletonEl = document.getElementById('drafts-skeleton');
+      var gridEl = document.getElementById('drafts-grid');
+
+      retryBtn.addEventListener('click', function () {
+        var cleanParams = new URLSearchParams(window.location.search);
+        cleanParams.delete('error');
+        var q = cleanParams.toString();
+        window.location.href = window.location.pathname + (q ? '?' + q : '');
+      });
+
+      var activeStatus = 'semua';
+      var activeChannel = 'all';
+
+      function getBadgeHtml(status) {
+        if (status === 'siap') {
+          return '<span data-component-id="badge-siap" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-olive-soft text-on-olive-soft shrink-0"><span class="font-label text-label-sm">Siap</span></span>';
+        }
+        if (status === 'terunggah') {
+          return '<span role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-olive text-on-olive shrink-0"><span class="font-label text-label-sm">Terunggah</span></span>';
+        }
+        if (status === 'ide') {
+          return '<span data-component-id="badge-ide" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-subtle text-light-on-surface-subtle border border-outline shrink-0"><span class="font-label text-label-sm">Ide</span></span>';
+        }
+        return '<span data-component-id="badge-draf" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-soft text-on-accent-soft shrink-0"><span class="font-label text-label-sm">Draf</span></span>';
+      }
+
+      function getPrivacyIndicatorHtml(draft, state) {
+        if (draft.campaignTag === 'menu-desember' && state.campaigns && state.campaigns.menuDesember && !state.campaigns.menuDesember.confirmed) {
+          return '<span class="font-body text-body-sm text-light-on-surface-subtle">Menunggu konfirmasi pemilik</span>';
+        }
+        if (draft.involvesPerson && !draft.privacyChecked) {
+          return '<span class="font-body text-body-sm text-accent">Perlu cek izin barista</span>';
+        }
+        if (!draft.privacyChecked) {
+          return '<span class="font-body text-body-sm text-light-on-surface-subtle">Perlu cek privasi di editor</span>';
+        }
+        return '<span class="font-body text-body-sm text-olive">Aman: tanpa wajah tamu</span>';
+      }
+
+      function syncFilterCounts(drafts) {
+        var counts = { semua: drafts.length, ide: 0, draf: 0, siap: 0 };
+        drafts.forEach(function (d) {
+          if (d.status === 'ide') counts.ide++;
+          else if (d.status === 'draf') counts.draf++;
+          else if (d.status === 'siap') counts.siap++;
+        });
+        var labels = {
+          semua: 'Semua (' + counts.semua + ')',
+          ide: 'Ide (' + counts.ide + ')',
+          draf: 'Draf (' + counts.draf + ')',
+          siap: 'Siap (' + counts.siap + ')'
+        };
+        document.querySelectorAll('.filter-pill').forEach(function (pill) {
+          var key = pill.getAttribute('data-filter');
+          if (labels[key]) pill.textContent = labels[key];
+        });
+      }
+
+      function setActivePillStyle(selector, attr, val) {
+        document.querySelectorAll(selector).forEach(function (p) {
+          var isActive = p.getAttribute(attr) === val;
+          if (isActive) {
+            p.classList.remove('bg-light-surface-card', 'border', 'border-outline', 'text-light-on-surface-subtle');
+            p.classList.add('bg-primary', 'text-on-primary');
+          } else {
+            p.classList.remove('bg-primary', 'text-on-primary');
+            p.classList.add('bg-light-surface-card', 'border', 'border-outline', 'text-light-on-surface-subtle');
+          }
+        });
+      }
+
+      function renderDrafts() {
+        if (params.get('error') === '1') {
+          errorBanner.classList.remove('hidden');
+          errorBanner.classList.add('flex');
+          gridEl.classList.add('hidden');
+          return;
+        }
+
+        var state = app.loadState();
+        var drafts = state.drafts || [];
+        syncFilterCounts(drafts);
+
+        var filtered = drafts.filter(function (d) {
+          var statusOk = activeStatus === 'semua' || d.status === activeStatus;
+          var channelOk = activeChannel === 'all' || d.channel === activeChannel;
+          return statusOk && channelOk;
+        });
+
+        if (filtered.length === 0) {
+          var isEmptyRepo = drafts.length === 0;
+          gridEl.innerHTML =
+            '<div class="lg:col-span-2 bg-light-surface-card border border-outline rounded-md p-gutter-xl flex flex-col items-start gap-gutter-md">' +
+            '  <p class="font-body text-body-md text-light-on-surface-subtle">' +
+            (isEmptyRepo
+              ? 'Belum ada draf tersimpan. Tulis ide singkat atau minta bantuan Asisten.'
+              : 'Tidak ada draf pada filter yang dipilih.') +
+            '  </p>' +
+            '  <div class="flex flex-wrap items-center gap-gutter-sm">' +
+            '    <a href="../editor_draf_konten/code.html?mode=new' + offlineAmp + '" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Buat Draf Baru</a>' +
+            (isEmptyRepo
+              ? '<button type="button" id="empty-open-assistant" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-surface-card border border-outline text-primary hover:bg-light-surface-subtle font-label text-label-lg">Buka Asisten</button>'
+              : '<button type="button" id="reset-filters-btn" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-surface-card border border-outline text-light-on-surface hover:bg-light-surface-subtle font-label text-label-lg">Tampilkan Semua</button>') +
+            '  </div>' +
+            '</div>';
+
+          var resetBtn = document.getElementById('reset-filters-btn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+              activeStatus = 'semua';
+              activeChannel = 'all';
+              setActivePillStyle('.filter-pill', 'data-filter', 'semua');
+              setActivePillStyle('.ch-filter-pill', 'data-channel', 'all');
+              renderDrafts();
+            });
+          }
+          var emptyAsst = document.getElementById('empty-open-assistant');
+          if (emptyAsst && assistantApi) {
+            emptyAsst.addEventListener('click', function () {
+              assistantApi.open(emptyAsst);
+            });
+          }
+          return;
+        }
+
+        gridEl.innerHTML = filtered.map(function (d) {
+          var editUrl = '../editor_draf_konten/code.html?id=' + encodeURIComponent(d.id) + offlineAmp;
+          var snippet = d.hook ? 'Hook: "' + d.hook + '"' : (d.script || d.caption || 'Belum ada catatan isi.');
+          return (
+            '<article data-draft-id="' + app.escapeHtml(d.id) + '" data-status="' + app.escapeHtml(d.status) + '" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="draft-card cursor-pointer w-full bg-light-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-light-surface-subtle transition-colors duration-state-change">' +
+            '  <div class="flex flex-col gap-gutter-sm">' +
+            '    <header class="flex items-start justify-between gap-gutter-sm">' +
+            '      <div class="flex flex-col gap-gutter-xs">' +
+            '        <span class="font-label text-label-sm text-light-on-surface-subtle">' + app.escapeHtml(d.roleLabel || (d.channel === 'ig' ? 'Instagram' : 'TikTok')) + '</span>' +
+            '        <h2 class="font-title text-title-md text-light-on-surface-card">' + app.escapeHtml(d.title) + '</h2>' +
+            '      </div>' +
+            '      ' + getBadgeHtml(d.status) +
+            '    </header>' +
+            '    <p class="font-body text-body-md text-light-on-surface-card text-pretty">' + app.escapeHtml(snippet) + '</p>' +
+            '  </div>' +
+            '  <footer class="pt-gutter-sm border-t border-outline flex items-center justify-between gap-gutter-sm">' +
+            '    ' + getPrivacyIndicatorHtml(d, state) +
+            '    <a href="' + editUrl + '" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded bg-light-surface-subtle text-primary hover:bg-outline transition-colors duration-state-change font-label text-label-lg shrink-0">Edit Manual</a>' +
+            '  </footer>' +
+            '</article>'
+          );
+        }).join('');
+
+        // Klik di mana saja pada kartu membuka S2-A
+        gridEl.querySelectorAll('.draft-card').forEach(function (card) {
+          card.addEventListener('click', function (e) {
+            if (e.target.closest('a')) return;
+            var draftId = card.getAttribute('data-draft-id');
+            window.location.href = '../editor_draf_konten/code.html?id=' + encodeURIComponent(draftId) + offlineAmp;
+          });
+        });
+      }
+
+      document.querySelectorAll('.filter-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeStatus = pill.getAttribute('data-filter');
+          setActivePillStyle('.filter-pill', 'data-filter', activeStatus);
+          renderDrafts();
+        });
+      });
+
+      document.querySelectorAll('.ch-filter-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeChannel = pill.getAttribute('data-channel');
+          setActivePillStyle('.ch-filter-pill', 'data-channel', activeChannel);
+          renderDrafts();
+        });
+      });
+
+      var assistantApi = app.initAssistantPanel();
+
+      if (params.get('loading') === '1') {
+        skeletonEl.classList.remove('hidden');
+        skeletonEl.classList.add('flex');
+        gridEl.classList.add('hidden');
+        window.setTimeout(function () {
+          skeletonEl.classList.add('hidden');
+          skeletonEl.classList.remove('flex');
+          gridEl.classList.remove('hidden');
+          renderDrafts();
+        }, 650);
+      } else {
+        renderDrafts();
+      }
+
+      window.addEventListener('djambu:state-synced', function () {
+        if (params.get('loading') !== '1' && params.get('error') !== '1') {
+          renderDrafts();
+        }
+      });
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,822 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Draf Konten — Kedai Kopi Djambu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7A4426',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5E331B',
+        'accent': '#D46234',
+        'on-accent': '#060606',
+        'accent-soft': '#FDEEE7',
+        'on-accent-soft': '#241914',
+        'olive': '#3D6E48',
+        'on-olive': '#FFFFFF',
+        'olive-soft': '#E9F4EC',
+        'on-olive-soft': '#241914',
+        'error': '#B53D2C',
+        'on-error': '#FFFFFF',
+        'outline': '#DDD1C2',
+        'light-surface': '#FFFDF9',
+        'light-on-surface': '#241914',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#241914',
+        'light-surface-subtle': '#FBF3E8',
+        'light-on-surface-subtle': '#59463B',
+        'light-muted': '#78655B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Lora:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/tokens.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- Desktop / Tablet Left Navigation (Detail page keeps nav) -->
+    <aside class="hidden md:flex md:w-[76px] lg:w-[228px] shrink-0 bg-light-surface-card border-r border-outline flex-col justify-between p-gutter-md lg:p-gutter-lg min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <span class="material-symbols-outlined text-[22px] text-primary shrink-0" aria-hidden="true">coffee</span>
+          <div class="hidden lg:flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Kopi Djambu</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Ruang Pengurus</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menu Utama" class="flex flex-col gap-gutter-xs">
+          <a href="../beranda/code.html" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded text-light-on-surface-subtle hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="hidden lg:inline font-label text-label-lg">Beranda</span>
+          </a>
+          <a href="../ide_draf_konten/code.html" aria-current="page" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded bg-light-surface-subtle text-primary border border-outline">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-lg" class="hidden lg:inline font-label text-label-lg">Ide &amp; Draf</span>
+          </a>
+          <a href="../jadwal_kampanye/code.html" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded text-light-on-surface-subtle hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="hidden lg:inline font-label text-label-lg">Jadwal</span>
+          </a>
+          <a href="../interaksi_evaluasi/code.html" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded text-light-on-surface-subtle hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-lg" class="hidden lg:inline font-label text-label-lg">Evaluasi</span>
+          </a>
+        </nav>
+      </div>
+
+      <a href="../masuk_pengurus/code.html" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded text-light-on-surface-subtle hover:bg-light-surface-subtle transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="body-sm" class="hidden lg:inline font-body text-body-sm">Keluar</span>
+      </a>
+    </aside>
+
+    <!-- Main Editor Area -->
+    <div class="flex-1 flex flex-col pb-24 md:pb-12">
+      <!-- Contextual Detail Header -->
+      <header class="bg-light-surface border-b border-outline px-page-margin md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a id="back-to-drafts-btn" href="../ide_draf_konten/code.html" aria-label="Kembali ke Ide dan Draf" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded border border-outline bg-light-surface-card text-light-on-surface hover:bg-light-surface-subtle">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <h1 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Editor Draf Konten</h1>
+            <span id="header-status-badge" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-sm">Draf</span>
+          </div>
+        </div>
+
+        <button id="open-assistant-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-xs rounded bg-light-surface-card text-primary border border-outline hover:bg-light-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Buka Asisten</span>
+        </button>
+      </header>
+
+      <main class="w-full max-w-[760px] mx-auto px-page-margin md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Mandatory Privacy & Publication Permission Checklist -->
+        <aside aria-label="Pengingat privasi dan izin publikasi" class="bg-accent-soft border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-accent shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-accent-soft">Pengingat Privasi &amp; Izin Publikasi</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-accent-soft text-pretty">
+                Konten tidak boleh menampilkan wajah atau keramaian pelanggan. Jika ada orang (barista/KOL) di dalam foto atau video, pastikan izin publikasi sudah didapat.
+              </p>
+            </div>
+          </div>
+          <label class="flex items-start gap-gutter-sm pt-gutter-xs cursor-pointer">
+            <input id="field-privacy" type="checkbox" checked class="mt-1 rounded border-outline text-primary focus:ring-primary">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-accent-soft">
+              Saya pastikan draf ini bebas wajah pelanggan &amp; sudah ada izin jika merekam barista.
+            </span>
+          </label>
+        </aside>
+
+        <!-- Konfirmasi Menu Baru Desember (khusus draf menu Desember; edit hanya oleh Mas Dias) -->
+        <section id="menu-confirm-box" aria-labelledby="menu-confirm-heading" class="hidden bg-light-surface-card border border-outline rounded-md p-gutter-lg flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="menu-confirm-heading" class="font-headline text-headline-md text-light-on-surface">Konfirmasi 3–4 Menu Baru Desember</h2>
+              <p id="menu-confirm-subtitle" class="font-body text-body-sm text-light-on-surface-subtle">
+                Lengkapi nama menu dan harga resmi sebelum materi promo diterbitkan.
+              </p>
+            </div>
+            <span id="menu-confirm-badge" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-sm shrink-0">
+              Perlu Konfirmasi
+            </span>
+          </header>
+
+          <div id="menu-items-list" class="flex flex-col gap-gutter-sm"></div>
+
+          <p id="menu-owner-only-note" class="hidden font-body text-body-sm text-light-on-surface-subtle bg-light-surface-subtle border border-outline rounded px-gutter-md py-gutter-sm">
+            Hanya akun Mas Dias (Pemilik) yang dapat mengubah status menu Desember menjadi Terkonfirmasi. Akun Barista hanya dapat melihat.
+          </p>
+
+          <div id="menu-owner-actions" class="hidden flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <button id="confirm-menu-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-olive text-on-olive hover:opacity-95 font-label text-label-lg">
+              Simpan &amp; Tandai Terkonfirmasi
+            </button>
+            <button id="unconfirm-menu-btn" type="button" class="hidden inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-light-on-surface hover:bg-light-surface-subtle font-label text-label-lg">
+              Kembalikan ke Perlu Konfirmasi
+            </button>
+          </div>
+        </section>
+
+        <!-- Editable Manual Form -->
+        <form id="draft-form" class="flex flex-col gap-gutter-lg" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Kanal &amp; Peran</span>
+              <select id="field-role" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="ig-promo">Instagram — Promo (Unggah Pertama)</option>
+                <option value="ig-info">Instagram — Info Kedai</option>
+                <option value="ig-kegiatan">Instagram — Kegiatan</option>
+                <option value="tt-edukasi">TikTok — Edukasi / Resep Kopi</option>
+                <option value="tt-variasi">TikTok — Variasi Video Promo</option>
+                <option value="tt-live">TikTok — Live</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Status Konten</span>
+              <select id="field-status" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="ide">Ide</option>
+                <option value="draf">Draf</option>
+                <option value="siap">Siap</option>
+                <option value="terunggah">Terunggah</option>
+              </select>
+            </label>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Judul Konten</span>
+            <input id="field-title" type="text" placeholder="Contoh: Seduhan V60 pagi di bar" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface placeholder:text-light-muted focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Hook (3 Detik Pertama)</span>
+            <input id="field-hook" type="text" placeholder="Kalimat pembuka singkat" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface placeholder:text-light-muted focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Script Video Pendek (Dapat Diedit Manual)</span>
+            <textarea id="field-script" rows="4" placeholder="1. Adegan pembuka..." class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface placeholder:text-light-muted focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Caption</span>
+            <textarea id="field-caption" rows="3" placeholder="Tulis caption alami khas Kedai Kopi Djambu..." class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface placeholder:text-light-muted focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Catatan Waktu Produksi</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-light-muted absolute left-3 pointer-events-none" aria-hidden="true">schedule</span>
+              <input id="field-production" type="text" placeholder="Contoh: Rekam Rabu, 09.30–10.00 WIB (sebelum jam ramai)" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface tabular-nums placeholder:text-light-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </label>
+
+          <div id="editor-error" role="alert" aria-live="polite" class="hidden rounded bg-accent-soft border border-error px-gutter-md py-gutter-sm text-body-sm font-body text-error"></div>
+
+          <!-- Action Row -->
+          <div class="pt-gutter-md border-t border-outline flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+            <button id="open-schedule-modal-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-surface-card text-light-on-surface border border-outline hover:bg-light-surface-subtle font-label text-label-lg">
+              Jadwalkan
+            </button>
+
+            <button id="save-draft-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-gutter-xl py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+              Simpan Draf
+            </button>
+          </div>
+          <p id="save-toast" role="status" aria-live="polite" class="hidden text-body-sm font-body text-olive bg-olive-soft px-gutter-md py-gutter-sm rounded">
+            Draf tersimpan. Anda dapat meninjaunya kapan saja di daftar Ide &amp; Draf.
+          </p>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Pilihan Tanggal / Kanal / Jam (Jadwalkan Konten) -->
+  <div id="schedule-modal-backdrop" class="hidden fixed inset-0 z-40 bg-light-on-surface/25" aria-hidden="true"></div>
+  <div id="schedule-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title" class="hidden fixed inset-0 z-50 items-center justify-center p-page-margin">
+    <div class="w-full max-w-md bg-light-surface-card border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-lg djambu-sheet-surface">
+      <header class="flex items-start justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="schedule-modal-title" class="font-headline text-headline-md text-light-on-surface">Jadwalkan Konten</h2>
+          <p class="font-body text-body-sm text-light-on-surface-subtle">Pilih tanggal tayang, kanal, dan jam produksi di luar jam ramai.</p>
+        </div>
+        <button id="close-schedule-modal-btn" type="button" aria-label="Tutup dialog jadwal" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded border border-outline text-light-on-surface hover:bg-light-surface-subtle shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="schedule-modal-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Tanggal Tayang</span>
+          <input id="sch-date" type="date" value="2026-12-10" required class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Kanal</span>
+          <select id="sch-channel" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="ig">Instagram (Pertama)</option>
+            <option value="tt">TikTok (Menyusul setelah IG)</option>
+          </select>
+        </label>
+
+        <div id="sch-ig-rule-warning" class="hidden bg-accent-soft border border-outline rounded px-gutter-md py-gutter-sm flex-col gap-gutter-xs">
+          <p class="font-body text-body-sm text-on-accent-soft">
+            <strong>Aturan IG Dulu:</strong> Belum ada jadwal Instagram sebelum tanggal ini. Sebaiknya jadwalkan TikTok setelah unggahan Instagram.
+          </p>
+          <button id="suggest-after-ig-btn" type="button" class="self-start font-label text-label-sm text-primary hover:underline">
+            Gunakan tanggal setelah jadwal IG
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Mulai Rekam</span>
+            <input id="sch-time-start" type="time" value="09:00" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Selesai</span>
+            <input id="sch-time-end" type="time" value="09:45" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+
+        <div id="sch-peak-warning" class="hidden bg-accent-soft border border-error rounded px-gutter-md py-gutter-sm text-body-sm font-body text-error"></div>
+
+        <div class="pt-gutter-sm border-t border-outline flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-schedule-modal-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded bg-light-surface-card border border-outline text-light-on-surface hover:bg-light-surface-subtle font-label text-label-lg">
+            Batal
+          </button>
+          <button type="submit" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+            Simpan ke Jadwal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/app.js"></script>
+  <script>
+    (function () {
+      var app = window.DjambuApp;
+      if (!app) return;
+
+      var session = app.initSharedShell('ide');
+      if (!session) return;
+
+      var params = new URLSearchParams(window.location.search);
+      var offlineQuery = app.getPreservedOfflineQuery();
+      var offlineAmp = offlineQuery ? '&offline=1' : '';
+
+      document.getElementById('back-to-drafts-btn').setAttribute('href', '../ide_draf_konten/code.html' + offlineQuery);
+
+      var state = app.loadState();
+      var draftId = params.get('id');
+      var isNewMode = params.get('mode') === 'new' || !draftId;
+      var currentDraft = null;
+
+      if (!isNewMode) {
+        currentDraft = state.drafts.find(function (d) { return d.id === draftId; }) || null;
+        if (!currentDraft) isNewMode = true;
+      }
+
+      if (isNewMode) {
+        var prefillTopic = params.get('topic') || '';
+        currentDraft = {
+          id: '',
+          title: prefillTopic,
+          channel: 'ig',
+          roleValue: 'ig-info',
+          roleLabel: 'Instagram · Info Kedai',
+          status: 'draf',
+          hook: '',
+          script: '',
+          caption: '',
+          productionNote: 'Rekam 09.00–09.45 WIB (sebelum jam ramai siang)',
+          privacyChecked: false,
+          involvesPerson: false,
+          campaignTag: 'reguler',
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      var fieldRole = document.getElementById('field-role');
+      var fieldStatus = document.getElementById('field-status');
+      var fieldTitle = document.getElementById('field-title');
+      var fieldHook = document.getElementById('field-hook');
+      var fieldScript = document.getElementById('field-script');
+      var fieldCaption = document.getElementById('field-caption');
+      var fieldProduction = document.getElementById('field-production');
+      var fieldPrivacy = document.getElementById('field-privacy');
+      var headerBadge = document.getElementById('header-status-badge');
+      var errorBox = document.getElementById('editor-error');
+      var saveToastEl = document.getElementById('save-toast');
+
+      function syncHeaderBadge(status) {
+        if (status === 'siap') {
+          headerBadge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-olive-soft text-on-olive-soft font-label text-label-sm';
+          headerBadge.textContent = 'Siap';
+        } else if (status === 'terunggah') {
+          headerBadge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-olive text-on-olive font-label text-label-sm';
+          headerBadge.textContent = 'Terunggah';
+        } else if (status === 'ide') {
+          headerBadge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-subtle text-light-on-surface-subtle border border-outline font-label text-label-sm';
+          headerBadge.textContent = 'Ide';
+        } else {
+          headerBadge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-sm';
+          headerBadge.textContent = 'Draf';
+        }
+      }
+
+      // Isi form dari data draf
+      fieldRole.value = currentDraft.roleValue || 'ig-info';
+      fieldStatus.value = currentDraft.status || 'draf';
+      fieldTitle.value = currentDraft.title || '';
+      fieldHook.value = currentDraft.hook || '';
+      fieldScript.value = currentDraft.script || '';
+      fieldCaption.value = currentDraft.caption || '';
+      fieldProduction.value = currentDraft.productionNote || '';
+      fieldPrivacy.checked = Boolean(currentDraft.privacyChecked);
+      syncHeaderBadge(fieldStatus.value);
+
+      fieldStatus.addEventListener('change', function () {
+        syncHeaderBadge(fieldStatus.value);
+      });
+
+      if (params.get('from') === 'assistant') {
+        app.showToast('Saran Asisten disalin. Silakan sunting manual sebelum disimpan.');
+      }
+
+      // =====================================================================
+      // KONFIRMASI MENU BARU DESEMBER (HANYA MAS DIAS YANG BISA MENGUBAH)
+      // =====================================================================
+      var menuConfirmBox = document.getElementById('menu-confirm-box');
+      var menuItemsList = document.getElementById('menu-items-list');
+      var menuConfirmBadge = document.getElementById('menu-confirm-badge');
+      var menuOwnerNote = document.getElementById('menu-owner-only-note');
+      var menuOwnerActions = document.getElementById('menu-owner-actions');
+      var confirmMenuBtn = document.getElementById('confirm-menu-btn');
+      var unconfirmMenuBtn = document.getElementById('unconfirm-menu-btn');
+
+      function renderMenuConfirmSection() {
+        if (currentDraft.campaignTag !== 'menu-desember') {
+          menuConfirmBox.classList.add('hidden');
+          menuConfirmBox.classList.remove('flex');
+          return;
+        }
+        menuConfirmBox.classList.remove('hidden');
+        menuConfirmBox.classList.add('flex');
+
+        var freshState = app.loadState();
+        var menuData = freshState.campaigns.menuDesember;
+        var ownerAllowed = app.isOwner(session);
+
+        if (menuData.confirmed) {
+          menuConfirmBadge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-olive-soft text-on-olive-soft font-label text-label-sm shrink-0';
+          menuConfirmBadge.textContent = 'Terkonfirmasi';
+        } else {
+          menuConfirmBadge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-sm shrink-0';
+          menuConfirmBadge.textContent = 'Perlu Konfirmasi';
+        }
+
+        var items = (menuData.items && menuData.items.length > 0)
+          ? menuData.items
+          : [{ name: '', price: '' }, { name: '', price: '' }, { name: '', price: '' }];
+        while (items.length < 4) items.push({ name: '', price: '' });
+
+        menuItemsList.innerHTML = items.slice(0, 4).map(function (item, idx) {
+          var disabledAttr = ownerAllowed ? '' : ' disabled';
+          var disabledClass = ownerAllowed ? 'bg-light-surface-card' : 'bg-light-surface-subtle opacity-80 cursor-not-allowed';
+          return (
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">' +
+            '  <input type="text" data-menu-idx="' + idx + '" data-menu-field="name" value="' + app.escapeHtml(item.name || '') + '" placeholder="Nama menu baru ' + (idx + 1) + '"' + disabledAttr + ' class="sm:col-span-2 min-h-[44px] px-gutter-md py-gutter-xs rounded border border-outline text-body-sm text-light-on-surface ' + disabledClass + '">' +
+            '  <input type="text" data-menu-idx="' + idx + '" data-menu-field="price" value="' + app.escapeHtml(item.price || '') + '" placeholder="Harga (mis. Rp25.000)"' + disabledAttr + ' class="min-h-[44px] px-gutter-md py-gutter-xs rounded border border-outline text-body-sm text-light-on-surface tabular-nums ' + disabledClass + '">' +
+            '</div>'
+          );
+        }).join('');
+
+        if (ownerAllowed) {
+          menuOwnerNote.classList.add('hidden');
+          menuOwnerActions.classList.remove('hidden');
+          menuOwnerActions.classList.add('flex');
+          unconfirmMenuBtn.classList.toggle('hidden', !menuData.confirmed);
+        } else {
+          menuOwnerNote.classList.remove('hidden');
+          menuOwnerActions.classList.add('hidden');
+          menuOwnerActions.classList.remove('flex');
+        }
+      }
+
+      confirmMenuBtn.addEventListener('click', function () {
+        if (!app.isOwner(session)) {
+          app.showToast('Hanya akun Mas Dias yang dapat mengonfirmasi menu.', 'error');
+          return;
+        }
+        var collected = [];
+        for (var i = 0; i < 4; i++) {
+          var nameInput = menuItemsList.querySelector('input[data-menu-idx="' + i + '"][data-menu-field="name"]');
+          var priceInput = menuItemsList.querySelector('input[data-menu-idx="' + i + '"][data-menu-field="price"]');
+          var nm = nameInput ? nameInput.value.trim() : '';
+          var pr = priceInput ? priceInput.value.trim() : '';
+          if (nm) collected.push({ name: nm, price: pr });
+        }
+        if (collected.length === 0) {
+          app.showToast('Isi minimal 1 nama menu sebelum menandai Terkonfirmasi.', 'warning');
+          return;
+        }
+        var freshState = app.loadState();
+        freshState.campaigns.menuDesember.items = collected;
+        freshState.campaigns.menuDesember.confirmed = true;
+        freshState.campaigns.menuDesember.confirmedBy = session.name;
+        freshState.campaigns.menuDesember.confirmedAt = new Date().toISOString();
+        app.saveState(freshState);
+        renderMenuConfirmSection();
+        app.showToast('Menu baru Desember ditandai Terkonfirmasi.');
+      });
+
+      unconfirmMenuBtn.addEventListener('click', function () {
+        if (!app.isOwner(session)) return;
+        var freshState = app.loadState();
+        freshState.campaigns.menuDesember.confirmed = false;
+        app.saveState(freshState);
+        renderMenuConfirmSection();
+        app.showToast('Status menu dikembalikan ke Perlu Konfirmasi.', 'warning');
+      });
+
+      renderMenuConfirmSection();
+
+      // =====================================================================
+      // SIMPAN DRAF
+      // =====================================================================
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+      }
+
+      function clearError() {
+        errorBox.textContent = '';
+        errorBox.classList.add('hidden');
+      }
+
+      function persistDraft() {
+        clearError();
+        var title = fieldTitle.value.trim();
+        var status = fieldStatus.value;
+        var privacyChecked = fieldPrivacy.checked;
+
+        if (!title) {
+          showError('Judul konten tidak boleh kosong.');
+          fieldTitle.focus();
+          return null;
+        }
+        if ((status === 'siap' || status === 'terunggah') && !privacyChecked) {
+          showError('Centang kotak Pengingat Privasi & Izin Publikasi sebelum mengubah status menjadi Siap atau Terunggah.');
+          fieldPrivacy.focus();
+          return null;
+        }
+
+        var roleMeta = app.getRoleMeta(fieldRole.value);
+        var freshState = app.loadState();
+        var idToUse = currentDraft.id || ('draft-' + Date.now());
+
+        var updatedDraft = {
+          id: idToUse,
+          title: title,
+          channel: roleMeta.channel,
+          roleValue: roleMeta.value,
+          roleLabel: roleMeta.shortLabel,
+          status: status,
+          hook: fieldHook.value.trim(),
+          script: fieldScript.value.trim(),
+          caption: fieldCaption.value.trim(),
+          productionNote: fieldProduction.value.trim(),
+          privacyChecked: privacyChecked,
+          involvesPerson: Boolean(currentDraft.involvesPerson || roleMeta.value === 'tt-edukasi' || roleMeta.value === 'tt-live'),
+          campaignTag: currentDraft.campaignTag || 'reguler',
+          updatedAt: new Date().toISOString()
+        };
+
+        var idx = freshState.drafts.findIndex(function (d) { return d.id === idToUse; });
+        if (idx >= 0) {
+          freshState.drafts[idx] = updatedDraft;
+        } else {
+          freshState.drafts.unshift(updatedDraft);
+        }
+
+        // Sinkronkan judul & status ke jadwal terkait bila ada
+        freshState.schedules.forEach(function (sch) {
+          if (sch.draftId === idToUse) {
+            sch.title = updatedDraft.title;
+            sch.status = updatedDraft.status;
+          }
+        });
+
+        app.saveState(freshState);
+        currentDraft = updatedDraft;
+        isNewMode = false;
+
+        if (params.get('id') !== idToUse) {
+          params.set('id', idToUse);
+          params.delete('mode');
+          window.history.replaceState({}, '', window.location.pathname + '?' + params.toString());
+        }
+
+        return updatedDraft;
+      }
+
+      document.getElementById('draft-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var saved = persistDraft();
+        if (!saved) return;
+
+        var offline = app.isOfflineMode();
+        saveToastEl.textContent = offline
+          ? 'Disimpan lokal, menunggu koneksi.'
+          : 'Draf disimpan. Anda dapat meninjaunya kapan saja di daftar Ide & Draf.';
+        saveToastEl.classList.remove('hidden');
+        app.showToast(offline ? 'Disimpan lokal, menunggu koneksi' : 'Draf disimpan');
+      });
+
+      // =====================================================================
+      // MODAL JADWALKAN (Tanggal / Kanal / Jam -> Masuk Kalender S3)
+      // =====================================================================
+      var openSchBtn = document.getElementById('open-schedule-modal-btn');
+      var closeSchBtn = document.getElementById('close-schedule-modal-btn');
+      var cancelSchBtn = document.getElementById('cancel-schedule-modal-btn');
+      var schModal = document.getElementById('schedule-modal');
+      var schBackdrop = document.getElementById('schedule-modal-backdrop');
+      var schForm = document.getElementById('schedule-modal-form');
+      var schDate = document.getElementById('sch-date');
+      var schChannel = document.getElementById('sch-channel');
+      var schTimeStart = document.getElementById('sch-time-start');
+      var schTimeEnd = document.getElementById('sch-time-end');
+      var schIgWarning = document.getElementById('sch-ig-rule-warning');
+      var suggestAfterIgBtn = document.getElementById('suggest-after-ig-btn');
+      var schPeakWarning = document.getElementById('sch-peak-warning');
+
+      function getNextDayAfterLatestIg() {
+        var fresh = app.loadState();
+        var igDates = fresh.schedules
+          .filter(function (s) { return s.channel === 'ig' && s.date; })
+          .map(function (s) { return s.date; })
+          .sort();
+        if (igDates.length === 0) return '2026-12-08';
+        var latest = app.parseYmd(igDates[igDates.length - 1]);
+        if (!latest) return '2026-12-10';
+        latest.setDate(latest.getDate() + 1);
+        var m = String(latest.getMonth() + 1).padStart(2, '0');
+        var d = String(latest.getDate()).padStart(2, '0');
+        return latest.getFullYear() + '-' + m + '-' + d;
+      }
+
+      function evaluateScheduleWarnings() {
+        var fresh = app.loadState();
+        var candidate = {
+          channel: schChannel.value,
+          date: schDate.value
+        };
+        var igConflict = app.isTikTokBeforeInstagram(fresh.schedules, candidate);
+        schIgWarning.classList.toggle('hidden', !igConflict);
+        schIgWarning.classList.toggle('flex', igConflict);
+
+        var peakConflict = app.checkPeakHourConflict(schTimeStart.value, schTimeEnd.value);
+        if (peakConflict) {
+          schPeakWarning.textContent = 'Peringatan jam ramai: ' + peakConflict.label + '. Pilih jam di luar jam ramai agar produksi lancar.';
+          schPeakWarning.classList.remove('hidden');
+        } else {
+          schPeakWarning.classList.add('hidden');
+        }
+      }
+
+      function openScheduleModal() {
+        var roleMeta = app.getRoleMeta(fieldRole.value);
+        schChannel.value = roleMeta.channel;
+        if (roleMeta.channel === 'tt') {
+          schDate.value = getNextDayAfterLatestIg();
+        }
+        evaluateScheduleWarnings();
+        schBackdrop.classList.remove('hidden');
+        schModal.classList.remove('hidden');
+        schModal.classList.add('flex');
+        closeSchBtn.focus();
+      }
+
+      function closeScheduleModal() {
+        schBackdrop.classList.add('hidden');
+        schModal.classList.add('hidden');
+        schModal.classList.remove('flex');
+        openSchBtn.focus();
+      }
+
+      openSchBtn.addEventListener('click', openScheduleModal);
+      closeSchBtn.addEventListener('click', closeScheduleModal);
+      cancelSchBtn.addEventListener('click', closeScheduleModal);
+      schBackdrop.addEventListener('click', closeScheduleModal);
+      schDate.addEventListener('change', evaluateScheduleWarnings);
+      schChannel.addEventListener('change', evaluateScheduleWarnings);
+      schTimeStart.addEventListener('change', evaluateScheduleWarnings);
+      schTimeEnd.addEventListener('change', evaluateScheduleWarnings);
+
+      suggestAfterIgBtn.addEventListener('click', function () {
+        schDate.value = getNextDayAfterLatestIg();
+        evaluateScheduleWarnings();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (schModal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeScheduleModal();
+          return;
+        }
+        if (e.key === 'Tab') {
+          var focusables = Array.prototype.slice.call(
+            schModal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])')
+          );
+          if (focusables.length === 0) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !schModal.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !schModal.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      schForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var saved = persistDraft();
+        if (!saved) {
+          closeScheduleModal();
+          return;
+        }
+
+        if (app.isOfflineMode()) {
+          app.showToast('Butuh koneksi untuk sinkron jadwal tim. Draf sudah disimpan lokal.', 'warning');
+          closeScheduleModal();
+          return;
+        }
+
+        var freshState = app.loadState();
+        var ch = schChannel.value;
+        var dateVal = schDate.value;
+        var tStart = schTimeStart.value || '09:00';
+        var tEnd = schTimeEnd.value || '09:45';
+        var timeDisplay = tStart.replace(':', '.') + '–' + tEnd.replace(':', '.') + ' WIB';
+
+        var existingIg = freshState.schedules.find(function (s) {
+          return s.channel === 'ig' && s.date <= dateVal;
+        });
+
+        var newSchedule = {
+          id: 'sch-' + Date.now(),
+          draftId: saved.id,
+          title: saved.title,
+          date: dateVal,
+          timeStart: tStart,
+          timeEnd: tEnd,
+          channel: ch,
+          roleLabel: (ch === 'ig' ? 'IG' : 'TikTok') + ' · ' + (saved.roleLabel.split('·')[1] || 'Konten').trim(),
+          status: saved.status,
+          productionNote: 'Produksi: ' + timeDisplay,
+          campaignTag: saved.campaignTag || 'reguler',
+          parentIgScheduleId: ch === 'tt' && existingIg ? existingIg.id : ''
+        };
+
+        freshState.schedules.push(newSchedule);
+        var chLabel = ch === 'ig' ? 'Instagram' : 'TikTok';
+        app.saveStateAsync(freshState).finally(function () {
+          window.location.href = '../jadwal_kampanye/code.html?toast=scheduled&date=' + encodeURIComponent(dateVal) + '&channel=' + encodeURIComponent(chLabel) + offlineAmp;
+        });
+      });
+
+      window.addEventListener('djambu:state-synced', function (e) {
+        var syncedState = e.detail && e.detail.state ? e.detail.state : app.loadState();
+        if (!isNewMode && currentDraft.id) {
+          var found = (syncedState.drafts || []).find(function (d) { return d.id === currentDraft.id; });
+          if (found) {
+            currentDraft = found;
+            fieldRole.value = found.roleValue || 'ig-info';
+            fieldStatus.value = found.status || 'draf';
+            fieldTitle.value = found.title || '';
+            fieldHook.value = found.hook || '';
+            fieldScript.value = found.script || '';
+            fieldCaption.value = found.caption || '';
+            fieldProduction.value = found.productionNote || '';
+            fieldPrivacy.checked = Boolean(found.privacyChecked);
+            syncHeaderBadge(fieldStatus.value);
+          }
+        }
+        renderMenuConfirmSection();
+      });
+
+      // =====================================================================
+      // INTEGRASI PANEL ASISTEN S-AI (LANGSUNG ISI FIELD EDITOR)
+      // =====================================================================
+      app.initAssistantPanel({
+        onCopyToDraft: function (reply) {
+          if (!fieldTitle.value.trim()) {
+            fieldTitle.value = reply.draftTitle || '';
+          }
+          if (reply.roleValue) {
+            fieldRole.value = reply.roleValue;
+          }
+          fieldHook.value = reply.hook || '';
+          fieldScript.value = reply.script || '';
+          fieldCaption.value = reply.caption || '';
+          if (reply.productionNote) {
+            fieldProduction.value = reply.productionNote;
+          }
+          currentDraft.involvesPerson = Boolean(reply.involvesPerson);
+          if (reply.campaignTag) {
+            currentDraft.campaignTag = reply.campaignTag;
+            renderMenuConfirmSection();
+          }
+        }
+      });
+    })();
+  </script>
+</body></html>

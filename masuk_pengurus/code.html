@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Pengurus — Kedai Kopi Djambu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7A4426',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5E331B',
+        'accent': '#D46234',
+        'on-accent': '#060606',
+        'accent-soft': '#FDEEE7',
+        'on-accent-soft': '#241914',
+        'olive': '#3D6E48',
+        'on-olive': '#FFFFFF',
+        'olive-soft': '#E9F4EC',
+        'on-olive-soft': '#241914',
+        'error': '#B53D2C',
+        'on-error': '#FFFFFF',
+        'outline': '#DDD1C2',
+        'light-surface': '#FFFDF9',
+        'light-on-surface': '#241914',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#241914',
+        'light-surface-subtle': '#FBF3E8',
+        'light-on-surface-subtle': '#59463B',
+        'light-muted': '#78655B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Lora:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/tokens.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main class="min-h-screen flex flex-col justify-center items-center px-page-margin py-section">
+    <div class="w-full max-w-sm flex flex-col gap-gutter-xl">
+      <header class="flex flex-col gap-gutter-sm text-center">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-surface-subtle border border-outline mx-auto">
+          <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">coffee</span>
+        </div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+          Kedai Kopi Djambu
+        </h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-subtle">
+          Ruang Pengurus · Jl. Mas Suharto No. 16, Yogyakarta
+        </p>
+      </header>
+
+      <section aria-label="Formulir masuk pengurus" class="bg-light-surface-card border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <form id="login-form" class="flex flex-col gap-gutter-lg" novalidate>
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Akun Pengurus</span>
+            <select id="account-select" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="">Pilih akun pengurus...</option>
+              <option value="mas-dias">Mas Dias (Pemilik)</option>
+              <option value="barista">Barista</option>
+            </select>
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs w-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="secret-input" id="secret-label" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">PIN (6 digit)</label>
+              <button type="button" id="toggle-auth-mode" class="font-label text-label-sm text-primary hover:underline min-h-[28px] px-gutter-xs rounded">
+                Gunakan Sandi
+              </button>
+            </div>
+            <input id="secret-input" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="Masukkan 6 digit PIN" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface tabular-nums tracking-widest placeholder:text-light-muted placeholder:tracking-normal focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <div id="login-error" role="alert" aria-live="polite" class="hidden rounded bg-accent-soft border border-error px-gutter-md py-gutter-sm text-body-sm font-body text-error"></div>
+
+          <button id="login-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk</span>
+          </button>
+        </form>
+
+        <aside aria-label="Catatan akses internal" class="bg-light-surface-subtle border border-outline rounded px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-subtle">
+            Area khusus internal kedai. Catatan jadwal dan draf konten tidak terbuka untuk publik.
+          </p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted tabular-nums">
+            Catatan akun demo lokal — Mas Dias: PIN 161226 (sandi: djambu16) · Barista: PIN 090016 (sandi: kopi09)
+          </p>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <script src="../shared/app.js"></script>
+  <script>
+    (function () {
+      var app = window.DjambuApp;
+      if (!app) return;
+
+      // Jika sudah masuk sebelumnya, langsung arahkan ke Beranda
+      if (app.getSession()) {
+        window.location.replace('../beranda/code.html' + app.getPreservedOfflineQuery());
+        return;
+      }
+
+      var form = document.getElementById('login-form');
+      var accountSelect = document.getElementById('account-select');
+      var secretInput = document.getElementById('secret-input');
+      var secretLabel = document.getElementById('secret-label');
+      var toggleModeBtn = document.getElementById('toggle-auth-mode');
+      var errorBox = document.getElementById('login-error');
+
+      var authMode = 'pin'; // 'pin' | 'password'
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+      }
+
+      function clearError() {
+        errorBox.textContent = '';
+        errorBox.classList.add('hidden');
+      }
+
+      toggleModeBtn.addEventListener('click', function () {
+        clearError();
+        secretInput.value = '';
+        if (authMode === 'pin') {
+          authMode = 'password';
+          secretLabel.textContent = 'Sandi';
+          toggleModeBtn.textContent = 'Gunakan PIN';
+          secretInput.removeAttribute('inputmode');
+          secretInput.removeAttribute('maxlength');
+          secretInput.placeholder = 'Masukkan sandi akun';
+          secretInput.classList.remove('tracking-widest');
+        } else {
+          authMode = 'pin';
+          secretLabel.textContent = 'PIN (6 digit)';
+          toggleModeBtn.textContent = 'Gunakan Sandi';
+          secretInput.setAttribute('inputmode', 'numeric');
+          secretInput.setAttribute('maxlength', '6');
+          secretInput.placeholder = 'Masukkan 6 digit PIN';
+          secretInput.classList.add('tracking-widest');
+        }
+        secretInput.focus();
+      });
+
+      accountSelect.addEventListener('change', clearError);
+      secretInput.addEventListener('input', clearError);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearError();
+
+        var accountId = accountSelect.value;
+        var secret = secretInput.value;
+
+        if (!accountId) {
+          showError('Pilih akun Mas Dias atau Barista terlebih dahulu.');
+          accountSelect.focus();
+          return;
+        }
+
+        if (authMode === 'pin' && !/^\d{6}$/.test(secret.trim())) {
+          showError('PIN harus berupa 6 digit angka.');
+          secretInput.focus();
+          return;
+        }
+
+        var submitBtn = document.getElementById('login-submit-btn');
+        submitBtn.disabled = true;
+        submitBtn.querySelector('span').textContent = 'Memeriksa...';
+
+        app.loginAsync(accountId, secret, authMode).then(function (result) {
+          submitBtn.disabled = false;
+          submitBtn.querySelector('span').textContent = 'Masuk';
+          if (!result.ok) {
+            showError(result.error);
+            secretInput.focus();
+            return;
+          }
+          window.location.href = '../beranda/code.html' + app.getPreservedOfflineQuery();
+        });
+      });
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,1024 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal &amp; Kampanye — Kedai Kopi Djambu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7A4426',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5E331B',
+        'accent': '#D46234',
+        'on-accent': '#060606',
+        'accent-soft': '#FDEEE7',
+        'on-accent-soft': '#241914',
+        'olive': '#3D6E48',
+        'on-olive': '#FFFFFF',
+        'olive-soft': '#E9F4EC',
+        'on-olive-soft': '#241914',
+        'error': '#B53D2C',
+        'on-error': '#FFFFFF',
+        'outline': '#DDD1C2',
+        'light-surface': '#FFFDF9',
+        'light-on-surface': '#241914',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#241914',
+        'light-surface-subtle': '#FBF3E8',
+        'light-on-surface-subtle': '#59463B',
+        'light-muted': '#78655B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Lora:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/tokens.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- Desktop / Tablet Left Navigation (Exact Parity) -->
+    <aside class="hidden md:flex md:w-[76px] lg:w-[228px] shrink-0 bg-light-surface-card border-r border-outline flex-col justify-between p-gutter-md lg:p-gutter-lg min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <span class="material-symbols-outlined text-[22px] text-primary shrink-0" aria-hidden="true">coffee</span>
+          <div class="hidden lg:flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Kopi Djambu</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Ruang Pengurus</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menu Utama" class="flex flex-col gap-gutter-xs">
+          <a href="../beranda/code.html" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded text-light-on-surface-subtle hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="hidden lg:inline font-label text-label-lg">Beranda</span>
+          </a>
+          <a href="../ide_draf_konten/code.html" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded text-light-on-surface-subtle hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-lg" class="hidden lg:inline font-label text-label-lg">Ide &amp; Draf</span>
+          </a>
+          <a href="../jadwal_kampanye/code.html" aria-current="page" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded bg-light-surface-subtle text-primary border border-outline">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="hidden lg:inline font-label text-label-lg">Jadwal</span>
+          </a>
+          <a href="../interaksi_evaluasi/code.html" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded text-light-on-surface-subtle hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-lg" class="hidden lg:inline font-label text-label-lg">Evaluasi</span>
+          </a>
+        </nav>
+      </div>
+
+      <a href="../masuk_pengurus/code.html" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-sm lg:px-gutter-md rounded text-light-on-surface-subtle hover:bg-light-surface-subtle transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="body-sm" class="hidden lg:inline font-body text-body-sm">Keluar</span>
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col pb-24 md:pb-12">
+      <header class="bg-light-surface border-b border-outline px-page-margin md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary md:hidden" aria-hidden="true">coffee</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface md:hidden">Kopi Djambu</span>
+          <span data-design-text-token="body-sm" class="hidden md:inline font-body text-body-sm text-light-on-surface-subtle">Minggu, 6 Desember 2026</span>
+        </div>
+
+        <button id="open-assistant-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-xs rounded bg-light-surface-card text-primary border border-outline hover:bg-light-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Buka Asisten</span>
+        </button>
+      </header>
+
+      <main class="w-full max-w-[1040px] mx-auto px-page-margin md:px-gutter-xl py-gutter-xl flex flex-col gap-section">
+        <!-- Error Banner -->
+        <div id="schedule-error-banner" role="alert" class="hidden bg-accent-soft border border-error rounded-md p-gutter-md flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-error">Jadwal gagal diperbarui. Perubahan belum tersimpan.</p>
+          <button id="schedule-retry-btn" type="button" class="self-start sm:self-center inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded bg-light-surface-card border border-outline text-light-on-surface font-label text-label-lg hover:bg-light-surface-subtle">
+            Muat Ulang
+          </button>
+        </div>
+
+        <!-- Title & Single Primary Action -->
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Jadwal &amp; Kampanye
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-subtle text-pretty">
+              Aturan unggah: Instagram lebih dulu, lalu TikTok. Produksi dijadwalkan di luar jam ramai kedai.
+            </p>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="add-schedule-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full md:w-auto inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Tambah ke Jadwal</span>
+          </button>
+        </section>
+
+        <!-- Skeleton Placeholder -->
+        <div id="schedule-skeleton" class="hidden flex-col gap-gutter-md" aria-hidden="true">
+          <div class="djambu-skeleton h-[260px] w-full"></div>
+          <div class="djambu-skeleton h-[110px] w-full"></div>
+          <div class="djambu-skeleton h-[110px] w-full"></div>
+        </div>
+
+        <!-- Calendar & Weekly Schedule -->
+        <section id="schedule-workspace" aria-labelledby="section-kalender" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h2 id="section-kalender" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">
+                Desember 2026
+              </h2>
+              <div class="inline-flex rounded border border-outline bg-light-surface-card p-0.5" role="group" aria-label="Pilih tampilan jadwal">
+                <button type="button" data-view="weekly" class="view-btn min-h-[32px] px-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-sm">Mingguan</button>
+                <button type="button" data-view="monthly" class="view-btn min-h-[32px] px-gutter-sm rounded-sm text-light-on-surface-subtle font-label text-label-sm">Bulanan</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter kanal jadwal">
+              <button type="button" data-ch="all" class="ch-btn min-h-[36px] px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-sm">Semua</button>
+              <button type="button" data-ch="ig" class="ch-btn min-h-[36px] px-gutter-md rounded-full bg-light-surface-card border border-outline text-light-on-surface-subtle font-label text-label-sm">Instagram</button>
+              <button type="button" data-ch="tt" class="ch-btn min-h-[36px] px-gutter-md rounded-full bg-light-surface-card border border-outline text-light-on-surface-subtle font-label text-label-sm">TikTok</button>
+            </div>
+          </div>
+
+          <!-- Weekly View (Mingguan) -->
+          <div id="weekly-view-box" class="bg-light-surface-card border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline">
+              <button id="prev-week-btn" type="button" aria-label="Minggu sebelumnya" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded border border-outline text-light-on-surface hover:bg-light-surface-subtle">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <span id="week-range-label" class="font-label text-label-lg text-light-on-surface tabular-nums">7 – 13 Des 2026</span>
+              <button id="next-week-btn" type="button" aria-label="Minggu berikutnya" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded border border-outline text-light-on-surface hover:bg-light-surface-subtle">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+            <div id="weekly-days-container" class="flex flex-col divide-y divide-outline"></div>
+          </div>
+
+          <!-- Monthly Calendar Grid (Bulanan - Desember 2026) -->
+          <div id="calendar-grid-card" class="hidden bg-light-surface-card border border-outline rounded-md p-gutter-md flex-col gap-gutter-sm">
+            <div class="grid grid-cols-7 text-center pb-gutter-xs border-b border-outline">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-subtle">Sen</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-subtle">Sel</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-subtle">Rab</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-subtle">Kam</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-subtle">Jum</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-subtle">Sab</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-subtle">Min</span>
+            </div>
+
+            <div id="monthly-grid-cells" class="grid grid-cols-7 gap-gutter-xs text-center tabular-nums"></div>
+
+            <div class="pt-gutter-xs border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md text-label-sm font-label text-light-on-surface-subtle">
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-olive" aria-hidden="true"></span> Siap / Terunggah</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span> Draf / Ultah ke-2</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span> Ide</span>
+              </div>
+              <button id="clear-day-filter-btn" type="button" class="hidden text-primary hover:underline font-label text-label-sm">
+                Tampilkan semua tanggal
+              </button>
+            </div>
+          </div>
+
+          <!-- Schedule List -->
+          <div id="schedule-list-card" class="bg-light-surface-card border border-outline rounded-md divide-y divide-outline"></div>
+        </section>
+
+        <!-- Active Campaigns Tracker -->
+        <section id="section-pelacak" aria-labelledby="section-pelacak" class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            Pelacak Kampanye &amp; Agenda
+          </h2>
+
+          <div id="campaign-tracker-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Menu Utama Mobile" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-card border-t border-outline grid grid-cols-4">
+      <a href="../beranda/code.html" class="flex flex-col items-center justify-center min-h-[56px] py-gutter-xs text-light-on-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+      </a>
+      <a href="../ide_draf_konten/code.html" class="flex flex-col items-center justify-center min-h-[56px] py-gutter-xs text-light-on-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ide &amp; Draf</span>
+      </a>
+      <a href="../jadwal_kampanye/code.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[56px] py-gutter-xs text-primary border-t-2 border-primary">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Jadwal</span>
+      </a>
+      <a href="../interaksi_evaluasi/code.html" class="flex flex-col items-center justify-center min-h-[56px] py-gutter-xs text-light-on-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Evaluasi</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Modal Tambah / Ubah Jadwal -->
+  <div id="sch-modal-backdrop" class="hidden fixed inset-0 z-40 bg-light-on-surface/25" aria-hidden="true"></div>
+  <div id="sch-modal" role="dialog" aria-modal="true" aria-labelledby="sch-modal-title" class="hidden fixed inset-0 z-50 items-center justify-center p-page-margin">
+    <div class="w-full max-w-lg bg-light-surface-card border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto djambu-sheet-surface">
+      <header class="flex items-start justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="sch-modal-title" class="font-headline text-headline-md text-light-on-surface">Tambah ke Jadwal</h2>
+          <p class="font-body text-body-sm text-light-on-surface-subtle">Pastikan Instagram lebih dulu baru TikTok, dan produksi di luar jam ramai.</p>
+        </div>
+        <button id="sch-modal-close" type="button" aria-label="Tutup form jadwal" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded border border-outline text-light-on-surface hover:bg-light-surface-subtle shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="sch-modal-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Pilih dari Draf (opsional)</span>
+          <select id="m-draft-select" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></select>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Judul Konten</span>
+          <input id="m-title" type="text" required placeholder="Contoh: Video Ultah ke-2 & Mini Bricks" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Tanggal</span>
+            <input id="m-date" type="date" required class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Kanal</span>
+            <select id="m-channel" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="ig">Instagram (Pertama)</option>
+              <option value="tt">TikTok (Menyusul)</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="m-ig-warning" class="hidden bg-accent-soft border border-outline rounded px-gutter-md py-gutter-sm flex-col gap-gutter-xs">
+          <p class="font-body text-body-sm text-on-accent-soft">
+            <strong>Aturan IG Dulu:</strong> TikTok dijadwalkan sebelum ada jadwal Instagram pada tanggal lebih awal/sama.
+          </p>
+          <button id="m-suggest-after-ig" type="button" class="self-start font-label text-label-sm text-primary hover:underline">
+            Geser ke tanggal setelah jadwal Instagram
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Status</span>
+            <select id="m-status" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="ide">Ide</option>
+              <option value="draf">Draf</option>
+              <option value="siap">Siap</option>
+              <option value="terunggah">Terunggah</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Mulai Rekam</span>
+            <input id="m-time-start" type="time" value="09:00" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Selesai</span>
+            <input id="m-time-end" type="time" value="09:45" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+
+        <div id="m-peak-warning" class="hidden bg-accent-soft border border-error rounded px-gutter-md py-gutter-sm text-body-sm font-body text-error"></div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Catatan Waktu Produksi</span>
+          <input id="m-note" type="text" placeholder="Contoh: Produksi 09.00–09.45 WIB (tanpa wajah tamu)" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card border border-outline text-body-md text-light-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <div class="pt-gutter-sm border-t border-outline flex items-center justify-end gap-gutter-sm">
+          <button id="sch-modal-cancel" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded bg-light-surface-card border border-outline text-light-on-surface hover:bg-light-surface-subtle font-label text-label-lg">
+            Batal
+          </button>
+          <button type="submit" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+            Simpan Jadwal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/app.js"></script>
+  <script>
+    (function () {
+      var app = window.DjambuApp;
+      if (!app) return;
+
+      var session = app.initSharedShell('jadwal');
+      if (!session) return;
+
+      var params = new URLSearchParams(window.location.search);
+      var offlineQuery = app.getPreservedOfflineQuery();
+      var offlineAmp = offlineQuery ? '&offline=1' : '';
+
+      // Tampilkan toast setelah dijadwalkan dari S2-A
+      if (params.get('toast') === 'scheduled') {
+        var dParam = params.get('date') || '';
+        var chParam = params.get('channel') || '';
+        app.showToast('Dijadwalkan ke ' + app.formatYmdShort(dParam) + ' (' + chParam + ')');
+      }
+
+      var errorBanner = document.getElementById('schedule-error-banner');
+      var retryBtn = document.getElementById('schedule-retry-btn');
+      var skeletonEl = document.getElementById('schedule-skeleton');
+      var workspaceEl = document.getElementById('schedule-workspace');
+
+      retryBtn.addEventListener('click', function () {
+        var cleanParams = new URLSearchParams(window.location.search);
+        cleanParams.delete('error');
+        var q = cleanParams.toString();
+        window.location.href = window.location.pathname + (q ? '?' + q : '');
+      });
+
+      var currentView = 'weekly'; // 'weekly' | 'monthly'
+      var activeChannel = 'all'; // 'all' | 'ig' | 'tt'
+      var selectedMonthDay = ''; // 'YYYY-MM-DD' when clicked in monthly grid
+      var weekStart = new Date(2026, 11, 7); // Senin, 7 Des 2026
+
+      function toYmd(dateObj) {
+        var y = dateObj.getFullYear();
+        var m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        var d = String(dateObj.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function getBadgeHtml(status) {
+        if (status === 'siap') {
+          return '<span role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-olive-soft text-on-olive-soft"><span class="font-label text-label-sm">Siap</span></span>';
+        }
+        if (status === 'terunggah') {
+          return '<span role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-olive text-on-olive"><span class="font-label text-label-sm">Terunggah</span></span>';
+        }
+        if (status === 'ide') {
+          return '<span role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-subtle text-light-on-surface-subtle border border-outline"><span class="font-label text-label-sm">Ide</span></span>';
+        }
+        return '<span role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-soft text-on-accent-soft"><span class="font-label text-label-sm">Draf</span></span>';
+      }
+
+      function buildScheduleRowHtml(item, allSchedules) {
+        var peakConflict = app.checkPeakHourConflict(item.timeStart, item.timeEnd);
+        var igWarning = app.isTikTokBeforeInstagram(allSchedules, item);
+        var rowBorderClass = igWarning ? 'djambu-pending-ig rounded-sm m-gutter-xs' : '';
+        var editDraftLink = item.draftId
+          ? '<a href="../editor_draf_konten/code.html?id=' + encodeURIComponent(item.draftId) + offlineAmp + '" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-outline text-primary hover:bg-light-surface-subtle font-label text-label-sm">Buka Draf</a>'
+          : '';
+
+        var warningsHtml = '';
+        if (igWarning) {
+          warningsHtml += '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-sm">Aturan IG dulu: belum ada IG sebelum tanggal ini</span>';
+        }
+        if (peakConflict) {
+          warningsHtml += '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-accent-soft text-error font-label text-label-sm">Bentrok jam ramai: ' + app.escapeHtml(peakConflict.label) + '</span>';
+        }
+
+        return (
+          '<div data-schedule-id="' + app.escapeHtml(item.id) + '" class="schedule-row p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-sm ' + rowBorderClass + '">' +
+          '  <div class="flex flex-col gap-gutter-xs">' +
+          '    <div class="flex items-center gap-gutter-sm flex-wrap">' +
+          '      <span class="font-label text-label-sm text-light-on-surface tabular-nums">' + app.escapeHtml(app.formatYmdShort(item.date)) + '</span>' +
+          '      <span class="font-label text-label-sm px-gutter-sm py-0.5 rounded-sm bg-light-surface-subtle text-light-on-surface">' + app.escapeHtml(item.roleLabel || (item.channel === 'ig' ? 'IG' : 'TikTok')) + '</span>' +
+          '      ' + getBadgeHtml(item.status) +
+          '    </div>' +
+          '    <span class="font-title text-title-md text-light-on-surface-card">' + app.escapeHtml(item.title) + '</span>' +
+          '    <span class="font-body text-body-sm text-light-on-surface-subtle tabular-nums">' + app.escapeHtml(item.productionNote || ('Produksi: ' + (item.timeStart || '09:00') + ' WIB')) + '</span>' +
+          (warningsHtml ? '<div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">' + warningsHtml + '</div>' : '') +
+          '  </div>' +
+          '  <div class="flex flex-wrap items-center gap-gutter-xs shrink-0">' +
+          '    ' + editDraftLink +
+          '    <button type="button" data-action="edit" data-id="' + app.escapeHtml(item.id) + '" class="sch-row-action inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-outline text-light-on-surface hover:bg-light-surface-subtle font-label text-label-sm">Ubah</button>' +
+          '    <button type="button" data-action="delete" data-id="' + app.escapeHtml(item.id) + '" class="sch-row-action inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-outline text-error hover:bg-accent-soft font-label text-label-sm">Hapus</button>' +
+          '  </div>' +
+          '</div>'
+        );
+      }
+
+      function renderWeeklyView(filteredSchedules, allSchedules) {
+        var container = document.getElementById('weekly-days-container');
+        var endOfWeek = new Date(weekStart);
+        endOfWeek.setDate(weekStart.getDate() + 6);
+        document.getElementById('week-range-label').textContent =
+          weekStart.getDate() + ' – ' + endOfWeek.getDate() + ' Des 2026';
+
+        var daysHtml = '';
+        var weekItemCount = 0;
+        for (var i = 0; i < 7; i++) {
+          var d = new Date(weekStart);
+          d.setDate(weekStart.getDate() + i);
+          var ymd = toYmd(d);
+          var dayItems = filteredSchedules.filter(function (s) { return s.date === ymd; });
+          weekItemCount += dayItems.length;
+          var isUltahPeak = ymd === '2026-12-20';
+
+          daysHtml +=
+            '<div class="py-gutter-md flex flex-col gap-gutter-sm">' +
+            '  <div class="flex items-center justify-between gap-gutter-sm">' +
+            '    <div class="flex items-center gap-gutter-sm">' +
+            '      <span class="font-label text-label-lg text-light-on-surface tabular-nums">' + app.escapeHtml(app.formatYmdShort(ymd)) + '</span>' +
+            (isUltahPeak ? '<span class="px-gutter-sm py-0.5 rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-sm">Puncak Ultah ke-2</span>' : '') +
+            '    </div>' +
+            '    <button type="button" data-prefill-date="' + ymd + '" class="quick-add-day inline-flex items-center justify-center min-h-[36px] px-gutter-sm rounded border border-outline text-primary hover:bg-light-surface-subtle font-label text-label-sm">+ Jadwalkan</button>' +
+            '  </div>';
+
+          if (dayItems.length === 0) {
+            daysHtml += '<p class="font-body text-body-sm text-light-muted">Belum ada jadwal di hari ini.</p>';
+          } else {
+            daysHtml += '<div class="border border-outline rounded divide-y divide-outline">' +
+              dayItems.map(function (it) { return buildScheduleRowHtml(it, allSchedules); }).join('') +
+              '</div>';
+          }
+          daysHtml += '</div>';
+        }
+        if (weekItemCount === 0) {
+          daysHtml =
+            '<div class="mb-gutter-sm rounded bg-light-surface-subtle border border-outline px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-subtle">' +
+            '  Minggu ini masih kosong. Pilih tanggal untuk mulai menjadwalkan.' +
+            '</div>' +
+            daysHtml;
+        }
+        container.innerHTML = daysHtml;
+
+        container.querySelectorAll('.quick-add-day').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openScheduleFormModal(null, { date: btn.getAttribute('data-prefill-date') }, btn);
+          });
+        });
+      }
+
+      function renderMonthlyGrid(filteredSchedules) {
+        var grid = document.getElementById('monthly-grid-cells');
+        // Desember 2026 dimulai Selasa (kolom Senin kosong 1 slot)
+        var html = '<div class="min-h-[44px]" aria-hidden="true"></div>';
+        for (var day = 1; day <= 31; day++) {
+          var ymd = '2026-12-' + String(day).padStart(2, '0');
+          var dayItems = filteredSchedules.filter(function (s) { return s.date === ymd; });
+          var isSelected = selectedMonthDay === ymd;
+          var isToday = ymd === toYmd(new Date());
+          var isPeak = ymd === '2026-12-20';
+
+          var cellClass = 'cal-day min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 text-body-sm hover:bg-light-surface-subtle ';
+          if (isSelected) {
+            cellClass += 'border-2 border-primary bg-light-surface-subtle font-semibold text-primary';
+          } else if (isPeak) {
+            cellClass += 'bg-accent-soft border border-accent font-semibold text-on-accent-soft';
+          } else if (dayItems.some(function (it) { return it.status === 'siap' || it.status === 'terunggah'; })) {
+            cellClass += 'bg-olive-soft font-semibold text-on-olive-soft';
+          } else if (dayItems.some(function (it) { return it.status === 'draf'; })) {
+            cellClass += 'bg-accent-soft font-semibold text-on-accent-soft';
+          } else if (dayItems.length > 0) {
+            cellClass += 'bg-light-surface-subtle font-semibold text-light-on-surface';
+          } else if (isToday) {
+            cellClass += 'border border-primary bg-light-surface-subtle font-semibold text-primary';
+          } else {
+            cellClass += 'text-light-on-surface';
+          }
+
+          var dotHtml = '';
+          if (dayItems.length > 0) {
+            var first = dayItems[0];
+            var dotColor = (first.status === 'siap' || first.status === 'terunggah') ? 'bg-olive' : (first.status === 'draf' ? 'bg-accent' : 'bg-primary');
+            dotHtml = '<span class="w-1.5 h-1.5 rounded-full ' + dotColor + '" aria-label="' + app.escapeHtml(first.channel.toUpperCase() + ' ' + first.status) + '"></span>';
+          } else if (isPeak) {
+            dotHtml = '<span class="w-1.5 h-1.5 rounded-full bg-accent" aria-label="Ultah ke-2"></span>';
+          }
+
+          html += '<button type="button" data-ymd="' + ymd + '" aria-label="' + day + ' Desember 2026" class="' + cellClass + '"><span>' + day + '</span>' + dotHtml + '</button>';
+        }
+        grid.innerHTML = html;
+
+        document.getElementById('clear-day-filter-btn').classList.toggle('hidden', !selectedMonthDay);
+
+        grid.querySelectorAll('.cal-day').forEach(function (cell) {
+          cell.addEventListener('click', function () {
+            var ymd = cell.getAttribute('data-ymd');
+            var hasItems = filteredSchedules.some(function (s) { return s.date === ymd; });
+            if (hasItems) {
+              selectedMonthDay = selectedMonthDay === ymd ? '' : ymd;
+              renderAll();
+            } else {
+              openScheduleFormModal(null, { date: ymd }, cell);
+            }
+          });
+        });
+      }
+
+      function renderScheduleList(filteredSchedules, allSchedules) {
+        var listCard = document.getElementById('schedule-list-card');
+        var listItems = selectedMonthDay
+          ? filteredSchedules.filter(function (s) { return s.date === selectedMonthDay; })
+          : filteredSchedules;
+
+        listItems = listItems.slice().sort(function (a, b) {
+          return (a.date || '').localeCompare(b.date || '');
+        });
+
+        if (listItems.length === 0) {
+          listCard.innerHTML =
+            '<div class="p-gutter-xl flex flex-col items-start gap-gutter-md">' +
+            '  <p class="font-body text-body-md text-light-on-surface-subtle">Minggu ini masih kosong. Pilih tanggal untuk mulai menjadwalkan.</p>' +
+            '  <button type="button" id="empty-add-sch-btn" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Tambah ke Jadwal</button>' +
+            '</div>';
+          var emptyBtn = document.getElementById('empty-add-sch-btn');
+          if (emptyBtn) {
+            emptyBtn.addEventListener('click', function () {
+              openScheduleFormModal(null, {}, emptyBtn);
+            });
+          }
+          return;
+        }
+
+        listCard.innerHTML = listItems.map(function (it) {
+          return buildScheduleRowHtml(it, allSchedules);
+        }).join('');
+      }
+
+      function wireRowActions() {
+        document.querySelectorAll('.sch-row-action').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-id');
+            var action = btn.getAttribute('data-action');
+            var state = app.loadState();
+            var target = state.schedules.find(function (s) { return s.id === id; });
+            if (!target) return;
+
+            if (action === 'edit') {
+              openScheduleFormModal(target, {}, btn);
+            } else if (action === 'delete') {
+              if (app.isOfflineMode()) {
+                app.showToast('Butuh koneksi untuk sinkron penghapusan jadwal tim.', 'warning');
+                return;
+              }
+              state.schedules = state.schedules.filter(function (s) { return s.id !== id; });
+              app.saveState(state);
+              app.showToast('Jadwal dihapus.');
+              renderAll();
+            }
+          });
+        });
+      }
+
+      function renderCampaignTracker(state) {
+        var grid = document.getElementById('campaign-tracker-grid');
+        var countdown = app.getCampaignCountdownLabel();
+        var schedules = state.schedules || [];
+        var drafts = state.drafts || [];
+
+        var ultahVideoReady = schedules.some(function (s) {
+          return s.campaignTag === 'ultah-2' && (s.status === 'siap' || s.status === 'terunggah');
+        }) || drafts.some(function (d) {
+          return d.campaignTag === 'ultah-2' && (d.status === 'siap' || d.status === 'terunggah');
+        });
+        var ultahScheduled = schedules.some(function (s) { return s.campaignTag === 'ultah-2'; });
+
+        var miniBricksCount = schedules.filter(function (s) { return s.campaignTag === 'mini-bricks'; }).length;
+        var menuData = state.campaigns && state.campaigns.menuDesember ? state.campaigns.menuDesember : { confirmed: false, items: [] };
+
+        grid.innerHTML =
+          '<article class="bg-light-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">' +
+          '  <div class="flex flex-col gap-gutter-sm">' +
+          '    <header class="flex items-start justify-between gap-gutter-sm">' +
+          '      <div>' +
+          '        <h3 class="font-title text-title-md text-light-on-surface-card">Mini Bricks Competition</h3>' +
+          '        <p class="font-body text-body-sm text-light-on-surface-subtle tabular-nums">20 Nov – 20 Des 2026 · ' + app.escapeHtml(countdown.text) + '</p>' +
+          '      </div>' +
+          '      <span class="px-gutter-sm py-gutter-xs rounded-sm ' + (countdown.ended ? 'bg-light-surface-subtle text-light-on-surface-subtle border border-outline' : 'bg-olive-soft text-on-olive-soft') + ' font-label text-label-sm shrink-0">' + (countdown.ended ? 'Berakhir' : 'Berjalan') + '</span>' +
+          '    </header>' +
+          '    <p class="font-body text-body-md text-light-on-surface-card text-pretty">Belanja Rp75.000 gratis mini bricks. Penyelesai tercepat mendapat Rp500.000. (' + miniBricksCount + ' konten terjadwal)</p>' +
+          '  </div>' +
+          '</article>' +
+
+          '<article class="bg-light-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">' +
+          '  <div class="flex flex-col gap-gutter-sm">' +
+          '    <header class="flex items-start justify-between gap-gutter-sm">' +
+          '      <div>' +
+          '        <h3 class="font-title text-title-md text-light-on-surface-card">Promosi Ulang Tahun ke-2</h3>' +
+          '        <p class="font-body text-body-sm text-light-on-surface-subtle tabular-nums">Puncak acara: 20 Des 2026</p>' +
+          '      </div>' +
+          '      <span class="px-gutter-sm py-gutter-xs rounded-sm ' + (ultahVideoReady ? 'bg-olive-soft text-on-olive-soft' : 'bg-accent-soft text-on-accent-soft') + ' font-label text-label-sm shrink-0">' + (ultahVideoReady ? 'Video Siap' : (ultahScheduled ? 'Video Terjadwal' : 'Belum Ada Video')) + '</span>' +
+          '    </header>' +
+          '    <p class="font-body text-body-md text-light-on-surface-card text-pretty">Saat ini tersedia poster &amp; standing banner. Jadwalkan 1 video IG dan 1 variasi TikTok sebelum 20 Desember.</p>' +
+          '  </div>' +
+          '  <div>' +
+          '    <button type="button" id="schedule-ultah-btn" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-outline text-primary hover:bg-light-surface-subtle font-label text-label-sm">Jadwalkan Video Ultah ke-2</button>' +
+          '  </div>' +
+          '</article>' +
+
+          '<article class="lg:col-span-2 bg-light-surface-card border border-outline rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">' +
+          '  <div class="flex flex-col gap-gutter-xs">' +
+          '    <div class="flex items-center gap-gutter-sm flex-wrap">' +
+          '      <h3 class="font-title text-title-md text-light-on-surface-card">3–4 Menu Baru Desember</h3>' +
+          '      <span class="px-gutter-sm py-gutter-xs rounded-sm ' + (menuData.confirmed ? 'bg-olive-soft text-on-olive-soft' : 'bg-accent-soft text-on-accent-soft') + ' font-label text-label-sm">' + (menuData.confirmed ? 'Terkonfirmasi' : 'Perlu Konfirmasi Pemilik') + '</span>' +
+          '    </div>' +
+          '    <p class="font-body text-body-sm text-light-on-surface-subtle">' +
+          (menuData.confirmed
+            ? 'Detail menu baru Desember sudah dikonfirmasi oleh Mas Dias.'
+            : (app.isOwner(session) ? 'Lengkapi nama dan harga menu di Editor Draf sebelum promo dibuat.' : 'Menunggu konfirmasi nama menu dan harga dari Mas Dias.')) +
+          '    </p>' +
+          '  </div>' +
+          '  <a href="../editor_draf_konten/code.html?id=draft-menu-desember' + offlineAmp + '" class="self-start sm:self-center inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-outline text-primary hover:bg-light-surface-subtle font-label text-label-lg shrink-0">' + (app.isOwner(session) ? 'Konfirmasi Menu' : 'Lihat Draf') + '</a>' +
+          '</article>';
+
+        var schUltahBtn = document.getElementById('schedule-ultah-btn');
+        if (schUltahBtn) {
+          schUltahBtn.addEventListener('click', function () {
+            openScheduleFormModal(null, {
+              draftId: 'draft-ultah-bricks',
+              title: 'Video Ultah ke-2 & Mini Bricks',
+              date: '2026-12-12',
+              channel: 'ig',
+              campaignTag: 'ultah-2'
+            }, schUltahBtn);
+          });
+        }
+      }
+
+      function renderAll() {
+        if (params.get('error') === '1') {
+          errorBanner.classList.remove('hidden');
+          errorBanner.classList.add('flex');
+          workspaceEl.classList.add('hidden');
+          return;
+        }
+
+        var state = app.loadState();
+        var allSchedules = state.schedules || [];
+        var filtered = allSchedules.filter(function (s) {
+          return activeChannel === 'all' || s.channel === activeChannel;
+        });
+
+        var weeklyBox = document.getElementById('weekly-view-box');
+        var monthlyBox = document.getElementById('calendar-grid-card');
+        var listCard = document.getElementById('schedule-list-card');
+
+        if (currentView === 'weekly') {
+          weeklyBox.classList.remove('hidden');
+          monthlyBox.classList.add('hidden');
+          monthlyBox.classList.remove('flex');
+          listCard.classList.add('hidden');
+          renderWeeklyView(filtered, allSchedules);
+        } else {
+          weeklyBox.classList.add('hidden');
+          monthlyBox.classList.remove('hidden');
+          monthlyBox.classList.add('flex');
+          listCard.classList.remove('hidden');
+          renderMonthlyGrid(filtered);
+          renderScheduleList(filtered, allSchedules);
+        }
+
+        wireRowActions();
+        renderCampaignTracker(state);
+      }
+
+      // Filter kanal
+      document.querySelectorAll('.ch-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeChannel = btn.getAttribute('data-ch');
+          document.querySelectorAll('.ch-btn').forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-light-surface-card', 'border', 'border-outline', 'text-light-on-surface-subtle');
+          });
+          btn.classList.remove('bg-light-surface-card', 'border', 'border-outline', 'text-light-on-surface-subtle');
+          btn.classList.add('bg-primary', 'text-on-primary');
+          renderAll();
+        });
+      });
+
+      // Pengalih Mingguan / Bulanan
+      document.querySelectorAll('.view-btn').forEach(function (vbtn) {
+        vbtn.addEventListener('click', function () {
+          currentView = vbtn.getAttribute('data-view');
+          selectedMonthDay = '';
+          document.querySelectorAll('.view-btn').forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('text-light-on-surface-subtle');
+          });
+          vbtn.classList.remove('text-light-on-surface-subtle');
+          vbtn.classList.add('bg-primary', 'text-on-primary');
+          renderAll();
+        });
+      });
+
+      document.getElementById('clear-day-filter-btn').addEventListener('click', function () {
+        selectedMonthDay = '';
+        renderAll();
+      });
+
+      document.getElementById('prev-week-btn').addEventListener('click', function () {
+        weekStart.setDate(weekStart.getDate() - 7);
+        renderAll();
+      });
+      document.getElementById('next-week-btn').addEventListener('click', function () {
+        weekStart.setDate(weekStart.getDate() + 7);
+        renderAll();
+      });
+
+      // =====================================================================
+      // MODAL TAMBAH / UBAH JADWAL
+      // =====================================================================
+      var modal = document.getElementById('sch-modal');
+      var backdrop = document.getElementById('sch-modal-backdrop');
+      var modalTitle = document.getElementById('sch-modal-title');
+      var modalClose = document.getElementById('sch-modal-close');
+      var modalCancel = document.getElementById('sch-modal-cancel');
+      var modalForm = document.getElementById('sch-modal-form');
+      var mDraftSelect = document.getElementById('m-draft-select');
+      var mTitle = document.getElementById('m-title');
+      var mDate = document.getElementById('m-date');
+      var mChannel = document.getElementById('m-channel');
+      var mStatus = document.getElementById('m-status');
+      var mTimeStart = document.getElementById('m-time-start');
+      var mTimeEnd = document.getElementById('m-time-end');
+      var mNote = document.getElementById('m-note');
+      var mIgWarning = document.getElementById('m-ig-warning');
+      var mSuggestAfterIg = document.getElementById('m-suggest-after-ig');
+      var mPeakWarning = document.getElementById('m-peak-warning');
+
+      var editingScheduleId = null;
+      var modalTriggerEl = null;
+
+      function getSuggestedAfterIgDate(schedules) {
+        var igDates = schedules.filter(function (s) { return s.channel === 'ig' && s.date; }).map(function (s) { return s.date; }).sort();
+        if (igDates.length === 0) return '2026-12-08';
+        var latest = app.parseYmd(igDates[igDates.length - 1]);
+        latest.setDate(latest.getDate() + 1);
+        return toYmd(latest);
+      }
+
+      function evaluateModalWarnings() {
+        var state = app.loadState();
+        var others = state.schedules.filter(function (s) { return s.id !== editingScheduleId; });
+        var igConflict = app.isTikTokBeforeInstagram(others, { channel: mChannel.value, date: mDate.value });
+        mIgWarning.classList.toggle('hidden', !igConflict);
+        mIgWarning.classList.toggle('flex', igConflict);
+
+        var peak = app.checkPeakHourConflict(mTimeStart.value, mTimeEnd.value);
+        if (peak) {
+          mPeakWarning.textContent = 'Peringatan bentrok jam ramai: ' + peak.label + '. Disarankan produksi di luar jam ramai.';
+          mPeakWarning.classList.remove('hidden');
+        } else {
+          mPeakWarning.classList.add('hidden');
+        }
+      }
+
+      function openScheduleFormModal(existingItem, prefill, triggerEl) {
+        modalTriggerEl = triggerEl || document.getElementById('add-schedule-btn');
+        var state = app.loadState();
+        editingScheduleId = existingItem ? existingItem.id : null;
+        modalTitle.textContent = existingItem ? 'Ubah Jadwal Konten' : 'Tambah ke Jadwal';
+
+        mDraftSelect.innerHTML = '<option value="">Tulis jadwal baru...</option>' +
+          state.drafts.map(function (d) {
+            return '<option value="' + app.escapeHtml(d.id) + '">' + app.escapeHtml(d.title) + ' (' + (d.channel === 'ig' ? 'IG' : 'TikTok') + ')</option>';
+          }).join('');
+
+        if (existingItem) {
+          mDraftSelect.value = existingItem.draftId || '';
+          mTitle.value = existingItem.title || '';
+          mDate.value = existingItem.date || '2026-12-10';
+          mChannel.value = existingItem.channel || 'ig';
+          mStatus.value = existingItem.status || 'draf';
+          mTimeStart.value = existingItem.timeStart || '09:00';
+          mTimeEnd.value = existingItem.timeEnd || '09:45';
+          mNote.value = existingItem.productionNote || '';
+        } else {
+          var pf = prefill || {};
+          mDraftSelect.value = pf.draftId || '';
+          mTitle.value = pf.title || '';
+          mDate.value = pf.date || '2026-12-10';
+          mChannel.value = pf.channel || 'ig';
+          mStatus.value = 'draf';
+          mTimeStart.value = '09:00';
+          mTimeEnd.value = '09:45';
+          mNote.value = 'Produksi: 09.00–09.45 WIB (sebelum jam ramai)';
+        }
+
+        evaluateModalWarnings();
+        backdrop.classList.remove('hidden');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modalClose.focus();
+      }
+
+      function closeScheduleFormModal() {
+        backdrop.classList.add('hidden');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (modalTriggerEl && typeof modalTriggerEl.focus === 'function') {
+          modalTriggerEl.focus();
+        }
+      }
+
+      mDraftSelect.addEventListener('change', function () {
+        var id = mDraftSelect.value;
+        if (!id) return;
+        var state = app.loadState();
+        var draft = state.drafts.find(function (d) { return d.id === id; });
+        if (draft) {
+          mTitle.value = draft.title;
+          mChannel.value = draft.channel;
+          mStatus.value = draft.status;
+          if (draft.productionNote) mNote.value = draft.productionNote;
+          evaluateModalWarnings();
+        }
+      });
+
+      mDate.addEventListener('change', evaluateModalWarnings);
+      mChannel.addEventListener('change', evaluateModalWarnings);
+      mTimeStart.addEventListener('change', evaluateModalWarnings);
+      mTimeEnd.addEventListener('change', evaluateModalWarnings);
+      mSuggestAfterIg.addEventListener('click', function () {
+        mDate.value = getSuggestedAfterIgDate(app.loadState().schedules);
+        evaluateModalWarnings();
+      });
+
+      document.getElementById('add-schedule-btn').addEventListener('click', function () {
+        openScheduleFormModal(null, {}, this);
+      });
+      modalClose.addEventListener('click', closeScheduleFormModal);
+      modalCancel.addEventListener('click', closeScheduleFormModal);
+      backdrop.addEventListener('click', closeScheduleFormModal);
+
+      document.addEventListener('keydown', function (e) {
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeScheduleFormModal();
+          return;
+        }
+        if (e.key === 'Tab') {
+          var focusables = Array.prototype.slice.call(
+            modal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled])')
+          );
+          if (focusables.length === 0) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      modalForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (app.isOfflineMode()) {
+          app.showToast('Butuh koneksi untuk sinkron jadwal tim.', 'warning');
+          closeScheduleFormModal();
+          return;
+        }
+
+        var title = mTitle.value.trim();
+        if (!title) {
+          mTitle.focus();
+          return;
+        }
+
+        var state = app.loadState();
+        var draftId = mDraftSelect.value;
+        var linkedDraft = state.drafts.find(function (d) { return d.id === draftId; });
+
+        // Jika judul baru tanpa draf, buat draf pendamping agar bisa dibuka di Editor Draf
+        if (!linkedDraft && !editingScheduleId) {
+          draftId = 'draft-' + Date.now();
+          linkedDraft = {
+            id: draftId,
+            title: title,
+            channel: mChannel.value,
+            roleValue: mChannel.value === 'ig' ? 'ig-promo' : 'tt-variasi',
+            roleLabel: mChannel.value === 'ig' ? 'Instagram · Promo' : 'TikTok · Variasi Video',
+            status: mStatus.value,
+            hook: '',
+            script: '',
+            caption: '',
+            productionNote: mNote.value.trim(),
+            privacyChecked: false,
+            involvesPerson: false,
+            campaignTag: /ultah/i.test(title) ? 'ultah-2' : (/bricks/i.test(title) ? 'mini-bricks' : 'reguler'),
+            updatedAt: new Date().toISOString()
+          };
+          state.drafts.unshift(linkedDraft);
+        }
+
+        var igParent = mChannel.value === 'tt'
+          ? state.schedules.find(function (s) { return s.channel === 'ig' && s.date <= mDate.value; })
+          : null;
+
+        var payload = {
+          id: editingScheduleId || ('sch-' + Date.now()),
+          draftId: draftId || '',
+          title: title,
+          date: mDate.value,
+          timeStart: mTimeStart.value || '09:00',
+          timeEnd: mTimeEnd.value || '09:45',
+          channel: mChannel.value,
+          roleLabel: (mChannel.value === 'ig' ? 'IG' : 'TikTok') + ' · Konten',
+          status: mStatus.value,
+          productionNote: mNote.value.trim() || ('Produksi: ' + (mTimeStart.value || '09:00').replace(':', '.') + '–' + (mTimeEnd.value || '09:45').replace(':', '.') + ' WIB'),
+          campaignTag: linkedDraft ? linkedDraft.campaignTag : (/ultah/i.test(title) ? 'ultah-2' : 'reguler'),
+          parentIgScheduleId: igParent ? igParent.id : ''
+        };
+
+        if (editingScheduleId) {
+          var idx = state.schedules.findIndex(function (s) { return s.id === editingScheduleId; });
+          if (idx >= 0) state.schedules[idx] = payload;
+        } else {
+          state.schedules.push(payload);
+        }
+
+        app.saveState(state);
+        closeScheduleFormModal();
+        renderAll();
+        app.showToast('Dijadwalkan ke ' + app.formatYmdShort(payload.date) + ' (' + (payload.channel === 'ig' ? 'Instagram' : 'TikTok') + ')');
+      });
+
+      app.initAssistantPanel();
+
+      if (params.get('loading') === '1') {
+        skeletonEl.classList.remove('hidden');
+        skeletonEl.classList.add('flex');
+        workspaceEl.classList.add('hidden');
+        window.setTimeout(function () {
+          skeletonEl.classList.add('hidden');
+          skeletonEl.classList.remove('flex');
+          workspaceEl.classList.remove('hidden');
+          renderAll();
+        }, 650);
+      } else {
+        renderAll();
+        if (params.get('action') === 'add') {
+          openScheduleFormModal(null, {}, document.getElementById('add-schedule-btn'));
+        }
+      }
+
+      window.addEventListener('djambu:state-synced', function () {
+        if (params.get('loading') !== '1' && params.get('error') !== '1') {
+          renderAll();
+        }
+      });
+    })();
+  </script>
+</body></html>
